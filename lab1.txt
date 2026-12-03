@@ -1,0 +1,23 @@
+# Computer Graphics Lab 1: Basics of Graphics Programming Using C
+
+### Introduction
+
+Computer graphics is a field of computing that deals with creating, displaying and manipulating images using computers. Every image displayed on a monitor is made up of small elements called pixels. The screen resolution represents the number of pixels arranged horizontally and vertically, such as 640 × 480.
+
+In C programming, the `graphics.h` library is used to create graphical outputs instead of displaying only text in the console. It provides different functions to draw basic shapes, display text and apply colours.
+
+The coordinate system in computer graphics starts from the top-left corner of the screen, where (0, 0) represents the origin. The X-coordinate increases towards the right, while the Y-coordinate increases downwards.
+
+A graphics program generally begins by including the `graphics.h` header file and initializing graphics mode using `initgraph()`. After initialization, different drawing functions can be used to create graphical objects. Finally, `closegraph()` is used to exit graphics mode.
+
+### Objectives
+
+1. To learn the basic concept of computer graphics and graphics mode in C.
+2. To understand the coordinate system used for drawing objects on the screen.
+3. To practice different graphics functions such as `putpixel()`, `line()`, `rectangle()` and `circle()`.
+4. To draw different shapes, including ellipses and arcs, using the `graphics.h` library.
+5. To understand how to apply colours, fill shapes and display text in graphics programming.
+
+### Conclusion
+
+Through this laboratory exercise, we gained a basic understanding of computer graphics programming in C. We learned how to initialize graphics mode, work with screen coordinates and use various functions to create graphical objects. We also practiced changing background colours, drawing shapes, filling objects with colours and displaying text. This experiment helped us build a foundation for understanding more advanced computer graphics concepts and line-drawing algorithms such as DDA and Bresenham's algorithm.
