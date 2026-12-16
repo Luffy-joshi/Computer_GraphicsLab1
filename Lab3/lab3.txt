@@ -1,0 +1,64 @@
+ Experiment: Bresenham’s Line Drawing Algorithm
+
+## Aim
+To write and execute a C program that uses Bresenham’s Line Drawing Algorithm to draw a straight 
+line between two specified points.
+
+## Description
+Bresenham’s Line Drawing Algorithm is a technique used in computer graphics to draw straight lines
+ on a screen. It works by choosing the pixel that is closest to the actual line at each step.
+
+Instead of using decimal values and complex calculations, it uses integer arithmetic. 
+This makes the algorithm faster and more efficient for drawing lines on raster displays.
+
+## Basic Concept
+- The algorithm starts from the given initial point and moves forward along the X-axis.
+- At every step, it checks which of the two neighboring pixels is closer to the actual line.
+- It uses a decision parameter (`p`) to make this selection.
+- Based on the decision parameter, the next pixel is selected and displayed.
+
+For example, if the current pixel is `(2, 3)`, the next pixel can be either `(3, 3)` or `(3, 4)`. 
+The decision parameter helps determine which one should be plotted.
+
+## Algorithm
+
+**Bresenham’s Line Drawing Algorithm**  
+*(For a line having a slope between 0 and 1)*
+
+1. Start the program and enter the starting point `(x0, y0)` and ending point `(x1, y1)`.
+2. Find the difference between the coordinates:
+   - `dx = x1 - x0`
+   - `dy = y1 - y0`
+3. Initialize the decision parameter using:
+
+   `p = 2 * dy - dx`
+
+4. Display the initial pixel `(x0, y0)`.
+5. Move one step forward along the X-axis.
+6. Check the value of the decision parameter:
+   - If `p < 0`, select the pixel `(x + 1, y)` and update:
+
+     `p = p + 2 * dy`
+
+   - If `p >= 0`, select the pixel `(x + 1, y + 1)` and update:
+
+     `p = p + 2 * dy - 2 * dx`
+
+7. Continue the process and plot each selected pixel until the ending point is reached.
+8. Stop the program.
+
+## Applications
+- Used for drawing straight lines in computer graphics.
+- Helps display lines on raster-based screens.
+- Used in computer-aided design (CAD).
+- Applied in graphics and image-rendering systems.
+
+## Tools and Technologies Used
+- **Programming Language:** C
+- **Compiler:** Turbo C++ 3.00
+- **Graphics Library:** `graphics.h`
+
+## Result
+The Bresenham’s Line Drawing Algorithm was successfully implemented in C. 
+The program generated a straight line between the given starting and ending 
+coordinates by selecting appropriate pixels using an integer-based decision parameter.
