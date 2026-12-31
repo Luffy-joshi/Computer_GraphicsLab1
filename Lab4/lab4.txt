@@ -1,0 +1,90 @@
+# Midpoint Circle Generation Algorithm (Bresenham's Circle Algorithm)
+
+The Midpoint Circle Generation Algorithm is a commonly used technique in computer graphics for
+displaying circles on raster-based screens. It is also referred to as Bresenham's Circle Algorithm.
+The main purpose of this algorithm is to identify the appropriate screen pixels that form the boundary 
+of a circle with minimum computational effort.
+
+In geometry, a circle consists of all points that maintain a constant distance from a fixed point known as the centre.
+ This constant distance is called the radius. When the centre of a circle is located at the origin, 
+ its mathematical equation is expressed as:
+
+\[
+x^2+y^2=r^2
+\]
+
+Where:
+- \(x\) and \(y\) represent the coordinates of a point on the circle.
+- \(r\) represents the radius.
+
+The algorithm works by selecting suitable pixels that closely follow the actual circular boundary. 
+It uses a decision parameter to determine which pixel should be plotted at each step. 
+Rather than calculating the entire circumference, it generates points within one-eighth of the 
+circle and obtains the other points through the symmetry of the circle. This approach helps minimize repeated calculations.
+
+A circle possesses eight-way symmetry. This means that a point in one octant can be 
+reflected across the horizontal axis, vertical axis, and diagonal to obtain seven 
+additional corresponding points. The eight symmetrical positions are:
+
+\[
+(x,y),\;(-x,y),\;(x,-y),\;(-x,-y)
+\]
+
+\[
+(y,x),\;(-y,x),\;(y,-x),\;(-y,-x)
+\]
+
+By applying this property, the algorithm can generate the complete circle while
+ performing calculations for only a small portion of its boundary.
+
+Initially, the algorithm assumes that the circle is centred at the origin and begins 
+plotting from the point \((0,r)\). The initial decision parameter is calculated using:
+
+\[
+P_0=1-r
+\]
+
+During each iteration, two possible pixels are considered for the next position:
+ the East pixel \((x+1,y)\) and the South-East pixel \((x+1,y-1)\). 
+ The decision parameter helps determine which of these positions provides a closer approximation to the actual circumference.
+
+**Case 1: When the decision parameter is less than zero**
+
+If \(P_k < 0\), the East pixel is selected because it provides a better approximation of the circle boundary.
+ The decision parameter is updated as follows:
+
+\[
+P_{k+1}=P_k+2x+3
+\]
+
+**Case 2: When the decision parameter is greater than or equal to zero**
+
+If \(P_k \geq 0\), the South-East pixel is chosen. In this situation, the value of \(y\) is reduced by one,
+ and the decision parameter is updated using:
+
+\[
+P_{k+1}=P_k+2(x-y)+5
+\]
+
+After each iteration, the value of \(x\) is increased by one. The process continues until \(x\) becomes greater than \(y\).
+
+Once the required pixel positions are calculated, they are adjusted according to the actual centre
+ coordinates \((x_c,y_c)\). This is achieved by adding the centre coordinates to the calculated positions,
+  allowing the circle to be drawn at any desired location on the screen.
+
+## Advantages of the Midpoint Circle Generation Algorithm
+
+1. **Easy implementation:** The algorithm follows a straightforward procedure and is relatively simple to implement.
+2. **High computational efficiency:** It mainly performs integer-based calculations, making the process faster.
+3. **Reduced computation:** The eight-way symmetry property avoids calculating every point separately.
+4. **Good accuracy:** It selects pixels that closely approximate the actual circular boundary.
+5. **No complex mathematical operations:** It does not require square roots or trigonometric calculations.
+6. **Suitable for raster displays:** It is effective for generating circles on pixel-based graphics devices.
+
+## Conclusion
+
+The Midpoint Circle Generation Algorithm provides an efficient approach to drawing circles
+in computer graphics. It determines the appropriate pixel locations through a decision parameter
+and takes advantage of the circle's eight-way symmetry to reduce unnecessary calculations. 
+Since the method primarily relies on simple integer operations, it offers good computational 
+performance and is suitable for raster-based graphics applications.
