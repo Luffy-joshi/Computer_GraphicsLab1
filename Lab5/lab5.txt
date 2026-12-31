@@ -1,0 +1,129 @@
+# Experiment 4: Ellipse Generation Algorithm
+
+## 1. Aim
+
+To study and implement the Midpoint Ellipse Drawing Algorithm using C programming 
+to generate an ellipse on a computer screen with specified center coordinates and 
+horizontal and vertical radii.
+
+## 2. Theory
+
+An ellipse is a geometrical figure that forms a closed, oval-shaped curve. 
+It consists of all points where the total distance from two fixed points, 
+known as foci, remains constant. Ellipses are commonly used in computer graphics 
+to represent different objects and shapes.
+
+The Midpoint Ellipse Generation Algorithm is a technique used in raster graphics to 
+display an ellipse by choosing suitable pixels on the screen. It uses decision parameters
+ and simple mathematical calculations to determine the next pixel instead of calculating 
+ every point using the complete ellipse equation.
+
+The algorithm checks the midpoint between two possible pixels and selects the one that
+ is closer to the actual elliptical boundary. This makes the drawing process faster and more efficient.
+
+The mathematical equation of an ellipse whose center is at the origin is:
+
+\[
+\frac{x^2}{r_x^2}+\frac{y^2}{r_y^2}=1
+\]
+
+Where:
+
+- \(r_x\) represents the horizontal radius.
+- \(r_y\) represents the vertical radius.
+- \(x\) and \(y\) represent the coordinates of points on the ellipse.
+
+### Symmetry of an Ellipse
+
+An ellipse is symmetrical along both its horizontal and vertical axes. Due to this property, we only need to calculate the points in one quadrant. The remaining points can be obtained by reflecting the calculated points across the two axes.
+
+If a point \((x,y)\) is calculated, its corresponding symmetric points are:
+
+\[
+(x_c+x,\ y_c+y)
+\]
+
+\[
+(x_c-x,\ y_c+y)
+\]
+
+\[
+(x_c+x,\ y_c-y)
+\]
+
+\[
+(x_c-x,\ y_c-y)
+\]
+
+Using this property, all four sections of the ellipse can be drawn without calculating each point separately.
+
+### Division of the Ellipse into Two Regions
+
+The Midpoint Ellipse Algorithm works in two different regions. These regions are determined
+ by the slope of the ellipse.
+
+**Region 1:**
+
+In the first region, the slope of the ellipse has a magnitude less than or equal to 1. Here, 
+the x-coordinate increases in every iteration, while the y-coordinate may either stay the same or decrease.
+
+The starting coordinates are:
+
+\[
+x=0,\qquad y=r_y
+\]
+
+The initial decision parameter is:
+
+\[
+p_1=r_y^2-r_x^2r_y+\frac{r_x^2}{4}
+\]
+
+The next pixel is selected according to the following conditions:
+
+- If \(p_1<0\), the next point is \((x+1,y)\).
+- If \(p_1\geq 0\), the next point is \((x+1,y-1)\).
+
+The decision parameter is updated after every iteration. 
+This procedure continues until the algorithm reaches the boundary separating the two regions.
+
+**Region 2:**
+
+In the second region, the magnitude of the slope becomes greater than 1.
+ Unlike the first region, the y-coordinate decreases at every iteration,
+  whereas the x-coordinate may remain unchanged or increase.
+
+The decision parameter for this region is initialized using the final coordinates obtained from Region 1:
+
+\[
+p_2=r_y^2(x+\frac12)^2+
+r_x^2(y-1)^2-r_x^2r_y^2
+\]
+
+The pixel selection follows these conditions:
+
+- If \(p_2>0\), the next point is \((x,y-1)\).
+- If \(p_2\leq 0\), the next point is \((x+1,y-1)\).
+
+The algorithm repeats these calculations until the y-coordinate reaches zero.
+
+By processing both regions and using the symmetry property, the algorithm can
+ generate the complete ellipse efficiently.
+
+## 3. Algorithm
+
+1. Begin the execution of the program.
+2. Set up the graphics environment by initializing the graphics driver and display mode.
+3. Read the center position of the ellipse, represented by \(x_c\) and \(y_c\).
+4. Enter the horizontal and vertical radii, \(r_x\) and \(r_y\).
+5. Set the initial coordinates to \(x=0\) and \(y=r_y\).
+6. Compute the starting decision parameter for the first region.
+7. Determine the appropriate pixel position based on the current decision parameter.
+8. Repeat the pixel selection and decision parameter updates while the Region 1 condition is satisfied.
+9. After completing the first region, calculate the decision parameter required for Region 2.
+10. Select the next pixel using the decision parameter of the second region.
+11. Continue updating the coordinates until the y-coordinate becomes zero.
+12. For each calculated point, determine its three additional symmetrical positions.
+13. Add the center coordinates to the generated points to position the ellipse correctly on the screen.
+14. Display the resulting ellipse by plotting the pixels with the `putpixel()` function.
+15. Terminate the program.
